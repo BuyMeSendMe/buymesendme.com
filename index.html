@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BuyMeSendMe — Website Under Reconstruction</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: radial-gradient(circle at top, #ffffff 0%, #eff5f1 100%);
+      color: #229A4B;
+      font-family: 'Trebuchet MS', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid rgba(34, 154, 75, 0.16);
+      border-radius: 30px;
+      padding: 40px 28px;
+      max-width: 540px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(34, 154, 75, 0.08);
+    }
+    .logo-wrap {
+      width: 240px;
+      height: 240px;
+      margin: 0 auto 14px auto;
+    }
+    .logo-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .badge {
+      display: inline-block;
+      padding: 7px 18px;
+      border-radius: 999px;
+      background: rgba(203, 163, 56, 0.16);
+      color: #9e7d22;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .subtitle {
+      font-size: 15px;
+      line-height: 1.65;
+      color: #365242;
+      max-width: 440px;
+      margin: 0 auto 26px auto;
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    .step-box {
+      background: #f5faf7;
+      border: 1px solid rgba(34, 154, 75, 0.12);
+      border-radius: 16px;
+      padding: 14px 8px;
+    }
+    .step-num {
+      display: inline-block;
+      width: 24px;
+      height: 24px;
+      line-height: 24px;
+      border-radius: 50%;
+      background: #229A4B;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .step-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #229A4B;
+    }
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .socials a {
+      text-decoration: none;
+      padding: 11px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 14px;
+      background: #229A4B;
+      color: #ffffff;
+      transition: all 0.2s ease;
+    }
+    .socials a:hover {
+      background: #1b7e3d;
+      transform: translateY(-2px);
+    }
+    .email-link {
+      display: inline-block;
+      font-size: 14px;
+      color: #6b8274;
+      text-decoration: none;
+    }
+    .email-link:hover { color: #229A4B; }
+    @media (max-width: 480px) {
+      .card { padding: 32px 18px; }
+      .steps { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo-wrap">
+      <svg viewBox="0 0 400 400" xmlns="http://w3.org">
+        <circle cx="200" cy="200" r="184" fill="#ffffff" stroke="#229A4B" stroke-width="11" />
+        <path d="M170 124 V98 C170 72 230 72 230 98 V124" fill="none" stroke="#229A4B" stroke-width="13" stroke-linecap="round" />
+        <path d="M144 124 H256 L266 212 C268 228 256 240 240 240 H160 C144 240 132 228 134 212 Z" fill="#ffffff" stroke="#229A4B" stroke-width="13" stroke-linejoin="round" />
+        <path d="M200 142 C178 142 162 158 162 178 C162 203 200 230 200 230 C200 230 238 203 238 178 C238 158 222 142 200 142 Z" fill="#CBA338" />
+        <circle cx="200" cy="176" r="13" fill="#ffffff" />
+        <!-- عبور دقیق از مرکز نقطه سفید (200, 176) و توقف امن با فاصله از دیوار سبز -->
+        <path id="flightArc" d="M 124 162 C 84 184 126 216 200 176 C 244 152 272 128 292 102" fill="none" stroke="#CBA338" stroke-width="9" stroke-linecap="round" />
+        <g id="takeoffPlane" transform="translate(292, 102) rotate(36)">
+          <path d="M0 -21 L6 -4 L23 4 L23 9 L6 6 L6 17 L12 21 L12 25 L0 22 L-12 25 L-12 21 L-6 17 L-6 6 L-23 9 L-23 4 L-6 -4 Z" fill="#CBA338" />
+        </g>
+        <text x="200" y="308" text-anchor="middle" font-family="'Trebuchet MS', 'Segoe UI', Roboto, Arial, sans-serif" font-weight="700" font-size="38" fill="#229A4B" letter-spacing="-0.5">BuyMeSendMe</text>
+      </svg>
+    </div>
+
+    <div class="badge">Website Under Reconstruction</div>
+    <p class="subtitle">We are currently rebuilding and upgrading our platform. Soon, verified locals abroad will shop, inspect quality, and ship items directly to your door.</p>
+
+    <div class="steps">
+      <div class="step-box">
+        <div class="step-num">1</div>
+        <div class="step-title">Request Item</div>
+      </div>
+      <div class="step-box">
+        <div class="step-num">2</div>
+        <div class="step-title">Local Buys &amp; Checks</div>
+      </div>
+      <div class="step-box">
+        <div class="step-num">3</div>
+        <div class="step-title">Shipped to You</div>
+      </div>
+    </div>
+
+    <div class="socials">
+      <a href="https://instagram.com" target="_blank">Instagram</a>
+      <a href="https://x.com" target="_blank">X (Twitter)</a>
+      <a href="https://tiktok.com" target="_blank">TikTok</a>
+    </div>
+
+    <a class="email-link" href="mailto:buymesendme@outlook.com">buymesendme@outlook.com</a>
+  </div>
+
+  <script>
+    (function() {
+      const path = document.getElementById('flightArc');
+      const plane = document.getElementById('takeoffPlane');
+      const totalLen = path.getTotalLength();
+
+      path.style.strokeDasharray = totalLen;
+      path.style.strokeDashoffset = totalLen;
+
+      let progress = 0;
+
+      function fly() {
+        progress += 0.0055;
+        if (progress > 1.35) progress = 0;
+
+        const clamped = Math.min(progress, 1);
+        const ease = 1 - Math.pow(1 - clamped, 2.2);
+        const dist = ease * totalLen;
+
+        path.style.strokeDashoffset = (totalLen - dist).toFixed(2);
+
+        const d1 = Math.max(0, Math.min(dist, totalLen - 2));
+        const d2 = d1 + 2;
+        const pt = path.getPointAtLength(dist);
+        const p1 = path.getPointAtLength(d1);
+        const p2 = path.getPointAtLength(d2);
+        const angle = Math.atan2(p2.y - p1.y, p2.x - p1.x) * 180 / Math.PI + 90;
+
+        let opacity = 1;
+        if (progress < 0.08) opacity = progress / 0.08;
+        else if (progress > 1.22) opacity = (1.35 - progress) / 0.13;
+
+        path.style.opacity = opacity.toFixed(2);
+        plane.style.opacity = opacity.toFixed(2);
+        plane.setAttribute('transform', 'translate(' + pt.x.toFixed(2) + ',' + pt.y.toFixed(2) + ') rotate(' + angle.toFixed(2) + ')');
+        requestAnimationFrame(fly);
+      }
+      requestAnimationFrame(fly);
+    })();
+  </script>
+</body>
+</html>
