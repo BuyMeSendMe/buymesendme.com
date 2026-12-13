@@ -1,207 +1,45 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BuyMeSendMe — Website Under Reconstruction</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      background: radial-gradient(circle at top, #ffffff 0%, #eff5f1 100%);
-      color: #229A4B;
-      font-family: 'Trebuchet MS', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .card {
-      background: #ffffff;
-      border: 1px solid rgba(34, 154, 75, 0.16);
-      border-radius: 30px;
-      padding: 40px 28px;
-      max-width: 540px;
-      width: 100%;
-      text-align: center;
-      box-shadow: 0 24px 60px rgba(34, 154, 75, 0.08);
-    }
-    .logo-wrap {
-      width: 240px;
-      height: 240px;
-      margin: 0 auto 14px auto;
-    }
-    .logo-wrap svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-    .badge {
-      display: inline-block;
-      padding: 7px 18px;
-      border-radius: 999px;
-      background: rgba(203, 163, 56, 0.16);
-      color: #9e7d22;
-      font-weight: 700;
-      font-size: 12px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      margin-bottom: 16px;
-    }
-    .subtitle {
-      font-size: 15px;
-      line-height: 1.65;
-      color: #365242;
-      max-width: 440px;
-      margin: 0 auto 26px auto;
-    }
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 28px;
-    }
-    .step-box {
-      background: #f5faf7;
-      border: 1px solid rgba(34, 154, 75, 0.12);
-      border-radius: 16px;
-      padding: 14px 8px;
-    }
-    .step-num {
-      display: inline-block;
-      width: 24px;
-      height: 24px;
-      line-height: 24px;
-      border-radius: 50%;
-      background: #229A4B;
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-    .step-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: #229A4B;
-    }
-    .socials {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
-    }
-    .socials a {
-      text-decoration: none;
-      padding: 11px 20px;
-      border-radius: 12px;
-      font-weight: 600;
-      font-size: 14px;
-      background: #229A4B;
-      color: #ffffff;
-      transition: all 0.2s ease;
-    }
-    .socials a:hover {
-      background: #1b7e3d;
-      transform: translateY(-2px);
-    }
-    .email-link {
-      display: inline-block;
-      font-size: 14px;
-      color: #6b8274;
-      text-decoration: none;
-    }
-    .email-link:hover { color: #229A4B; }
-    @media (max-width: 480px) {
-      .card { padding: 32px 18px; }
-      .steps { grid-template-columns: 1fr; }
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BuyMeSendMe — Global Peer-to-Peer Shopping Marketplace</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:#f8fafc;color:#0f172a;line-height:1.55}
+a{text-decoration:none;color:inherit}
+.top{background:#0f172a;color:#fff;text-align:center;font-size:.85rem;padding:8px}
+.top b{background:#10b981;color:#052e16;padding:2px 8px;border-radius:99px;margin-right:6px;font-size:.75rem}
+header{background:#fff;border-bottom:1px solid #e2e8f0;position:sticky;top:0}
+.nav,.wrap{max-width:1100px;margin:0 auto;padding:14px 20px}
+.nav{display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1.3rem}
+.badge{width:32px;height:32px;border-radius:8px;background:#2563eb;color:#fff;display:flex;align-items:center;justify-content:center}
+.btn{display:inline-block;padding:10px 18px;border-radius:9px;font-weight:700;font-size:.9rem;text-align:center}
+.blue{background:#2563eb;color:#fff}.green{background:#10b981;color:#052e16}.white{background:#fff;border:1.5px solid #cbd5e1}
+.hero{background:linear-gradient(135deg,#eff6ff,#f8fafc);padding:44px 0;border-bottom:1px solid #e2e8f0}
+.g2{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center}
+.g4{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:16px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:20px}
+.pill{background:#f1f5f9;font-size:.78rem;font-weight:700;padding:4px 8px;border-radius:6px;display:inline-block;margin-bottom:8px}
+.sum{background:#f1f5f9;padding:12px;border-radius:9px;margin-top:10px;font-size:.9rem}
+.row{display:flex;justify-content:space-between;margin-bottom:5px}
+.tot{display:flex;justify-content:space-between;font-weight:800;border-top:1px solid #cbd5e1;padding-top:6px;color:#2563eb}
+footer{background:#0f172a;color:#cbd5e1;padding:30px 0;margin-top:36px;font-size:.88rem}
+@media(max-width:780px){.g2{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-  <div class="card">
-    <div class="logo-wrap">
-      <svg viewBox="0 0 400 400" xmlns="http://w3.org">
-        <circle cx="200" cy="200" r="184" fill="#ffffff" stroke="#229A4B" stroke-width="11" />
-        <path d="M170 124 V98 C170 72 230 72 230 98 V124" fill="none" stroke="#229A4B" stroke-width="13" stroke-linecap="round" />
-        <path d="M144 124 H256 L266 212 C268 228 256 240 240 240 H160 C144 240 132 228 134 212 Z" fill="#ffffff" stroke="#229A4B" stroke-width="13" stroke-linejoin="round" />
-        <path d="M200 142 C178 142 162 158 162 178 C162 203 200 230 200 230 C200 230 238 203 238 178 C238 158 222 142 200 142 Z" fill="#CBA338" />
-        <circle cx="200" cy="176" r="13" fill="#ffffff" />
-        <!-- عبور دقیق از مرکز نقطه سفید (200, 176) و توقف امن با فاصله از دیوار سبز -->
-        <path id="flightArc" d="M 124 162 C 84 184 126 216 200 176 C 244 152 272 128 292 102" fill="none" stroke="#CBA338" stroke-width="9" stroke-linecap="round" />
-        <g id="takeoffPlane" transform="translate(292, 102) rotate(36)">
-          <path d="M0 -21 L6 -4 L23 4 L23 9 L6 6 L6 17 L12 21 L12 25 L0 22 L-12 25 L-12 21 L-6 17 L-6 6 L-23 9 L-23 4 L-6 -4 Z" fill="#CBA338" />
-        </g>
-        <text x="200" y="308" text-anchor="middle" font-family="'Trebuchet MS', 'Segoe UI', Roboto, Arial, sans-serif" font-weight="700" font-size="38" fill="#229A4B" letter-spacing="-0.5">BuyMeSendMe</text>
-      </svg>
-    </div>
-
-    <div class="badge">Website Under Reconstruction</div>
-    <p class="subtitle">We are currently rebuilding and upgrading our platform. Soon, verified locals abroad will shop, inspect quality, and ship items directly to your door.</p>
-
-    <div class="steps">
-      <div class="step-box">
-        <div class="step-num">1</div>
-        <div class="step-title">Request Item</div>
-      </div>
-      <div class="step-box">
-        <div class="step-num">2</div>
-        <div class="step-title">Local Buys &amp; Checks</div>
-      </div>
-      <div class="step-box">
-        <div class="step-num">3</div>
-        <div class="step-title">Shipped to You</div>
-      </div>
-    </div>
-
-    <div class="socials">
-      <a href="https://instagram.com" target="_blank">Instagram</a>
-      <a href="https://x.com" target="_blank">X (Twitter)</a>
-      <a href="https://tiktok.com" target="_blank">TikTok</a>
-    </div>
-
-    <a class="email-link" href="mailto:buymesendme@outlook.com">buymesendme@outlook.com</a>
-  </div>
-
-  <script>
-    (function() {
-      const path = document.getElementById('flightArc');
-      const plane = document.getElementById('takeoffPlane');
-      const totalLen = path.getTotalLength();
-
-      path.style.strokeDasharray = totalLen;
-      path.style.strokeDashoffset = totalLen;
-
-      let progress = 0;
-
-      function fly() {
-        progress += 0.0055;
-        if (progress > 1.35) progress = 0;
-
-        const clamped = Math.min(progress, 1);
-        const ease = 1 - Math.pow(1 - clamped, 2.2);
-        const dist = ease * totalLen;
-
-        path.style.strokeDashoffset = (totalLen - dist).toFixed(2);
-
-        const d1 = Math.max(0, Math.min(dist, totalLen - 2));
-        const d2 = d1 + 2;
-        const pt = path.getPointAtLength(dist);
-        const p1 = path.getPointAtLength(d1);
-        const p2 = path.getPointAtLength(d2);
-        const angle = Math.atan2(p2.y - p1.y, p2.x - p1.x) * 180 / Math.PI + 90;
-
-        let opacity = 1;
-        if (progress < 0.08) opacity = progress / 0.08;
-        else if (progress > 1.22) opacity = (1.35 - progress) / 0.13;
-
-        path.style.opacity = opacity.toFixed(2);
-        plane.style.opacity = opacity.toFixed(2);
-        plane.setAttribute('transform', 'translate(' + pt.x.toFixed(2) + ',' + pt.y.toFixed(2) + ') rotate(' + angle.toFixed(2) + ')');
-        requestAnimationFrame(fly);
-      }
-      requestAnimationFrame(fly);
-    })();
-  </script>
+<div class="top"><b>FREE BETA</b> 0% Platform Fees — Connect directly with verified local shoppers worldwide!</div>
+<header><div class="nav"><a href="#" class="logo"><div class="badge">B</div>BuyMeSendMe</a><a href="#join" class="btn blue">+ Post Request</a></div></header>
+<section class="hero"><div class="wrap g2"><div><span class="pill" style="background:#dbeafe;color:#1e40af">🌍 Global P2P Shopping</span><h1 style="font-size:2.3rem;line-height:1.15;margin-bottom:12px">Buy Anything From Local Markets Anywhere in the World.</h1><p style="color:#475569;margin-bottom:18px">Want a handmade hat from Peru, snacks from Norway, or collectibles from Japan? Post your request and let local shoppers buy and ship it directly to you.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a href="#join" class="btn blue">Post Buying Request</a><a href="#market" class="btn white">Browse Requests</a></div></div><div class="card"><h3>Example Deal Breakdown</h3><div class="sum"><div class="row"><span>Local Market Item:</span><b>$60.00</b></div><div class="row"><span>Tracked Shipping:</span><b>$25.00</b></div><div class="row"><span>Shopper Reward:</span><b>$15.00</b></div><div class="row"><span>BuyMeSendMe Fee:</span><b style="color:#059669">$0.00 (FREE)</b></div><div class="tot"><span>Total Buyer Budget:</span><span>$100.00</span></div></div></div></div></section>
+<section class="wrap" id="market" style="padding-top:40px"><h2>Live Buyer Requests</h2><p style="color:#64748b">Live near these cities? Click Make an Offer to fulfill the order.</p><div class="g4">
+<div class="card"><span class="pill">📍 Cusco, Peru ➔ ✈️ USA</span><h3>Alpaca Chullo Hat</h3><p style="font-size:.88rem;color:#64748b;margin:8px 0 12px">100% baby alpaca winter hat from San Pedro market.</p><b>Budget: $85</b><br><br><a href="#join" class="btn blue" style="width:100%">Make an Offer</a></div>
+<div class="card"><span class="pill">📍 Oslo, Norway ➔ ✈️ Canada</span><h3>Norwegian Cheese &amp; Chocolate</h3><p style="font-size:.88rem;color:#64748b;margin:8px 0 12px">Gudbrandsdalsost G35 + Freia Melkesjokolade box.</p><b>Budget: $95</b><br><br><a href="#join" class="btn blue" style="width:100%">Make an Offer</a></div>
+<div class="card"><span class="pill">📍 Kyoto, Japan ➔ ✈️ UK</span><h3>Uji Matcha Tea Set</h3><p style="font-size:.88rem;color:#64748b;margin:8px 0 12px">Ceremonial matcha tin + bamboo whisk from Nishiki.</p><b>Budget: $120</b><br><br><a href="#join" class="btn blue" style="width:100%">Make an Offer</a></div>
+<div class="card"><span class="pill">📍 Isfahan, Iran ➔ ✈️ Germany</span><h3>Persian Turquoise Ring</h3><p style="font-size:.88rem;color:#64748b;margin:8px 0 12px">Natural Neyshabur turquoise in handmade 925 silver.</p><b>Budget: $140</b><br><br><a href="#join" class="btn blue" style="width:100%">Make an Offer</a></div>
+</div></section>
+<section class="wrap g2" id="join" style="padding-top:40px"><div class="card"><span class="pill" style="background:#dbeafe;color:#1e40af">FOR BUYERS</span><h2>Post a Buying Request</h2><p style="color:#64748b;font-size:.9rem;margin:8px 0 14px">Email us item name, source country/city, destination, and budget in USD.</p><a href="mailto:buymesendme@https://outlook.com" class="btn blue" style="width:100%">Submit Request via Email</a></div><div class="card"><span class="pill" style="background:#d1fae5;color:#065f46">FOR SHOPPERS</span><h2>Become a Local Shopper</h2><p style="color:#64748b;font-size:.9rem;margin:8px 0 14px">Send your name, city/country, specialty, and WhatsApp/Telegram.</p><a href="mailto:buymesendme@https://outlook.com" class="btn green" style="width:100%">Join as Shopper (Free)</a></div></section>
+<footer><div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px"><div><b style="color:#fff">BuyMeSendMe</b> — buymesendme@outlook.com</div><div>Instagram: @buymesendme | TikTok: @buymesendme.com | X: @BuyMeSendMe</div></div></footer>
 </body>
 </html>
