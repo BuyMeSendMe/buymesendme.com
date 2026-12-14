@@ -3,43 +3,76 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>BuyMeSendMe — Global Peer-to-Peer Shopping Marketplace</title>
+<title>BuyMeSendMe — Global Local Market Shopping</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,sans-serif;background:#f8fafc;color:#0f172a;line-height:1.55}
+body{font-family:system-ui,-apple-system,sans-serif;background:#f8fafc;color:#0f172a;line-height:1.5}
 a{text-decoration:none;color:inherit}
-.top{background:#0f172a;color:#fff;text-align:center;font-size:.85rem;padding:8px}
-.top b{background:#10b981;color:#052e16;padding:2px 8px;border-radius:99px;margin-right:6px;font-size:.75rem}
-header{background:#fff;border-bottom:1px solid #e2e8f0;position:sticky;top:0}
-.nav,.wrap{max-width:1100px;margin:0 auto;padding:14px 20px}
-.nav{display:flex;align-items:center;justify-content:space-between}
+.top{background:#0f172a;color:#fff;text-align:center;font-size:.82rem;padding:7px}
+.top b{background:#10b981;color:#052e16;padding:2px 8px;border-radius:99px;margin-right:6px;font-size:.72rem}
+header{background:#fff;border-bottom:1px solid #e2e8f0;position:sticky;top:0;z-index:40}
+.wrap{max-width:1140px;margin:0 auto;padding:0 18px}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
 .logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1.3rem}
-.badge{width:32px;height:32px;border-radius:8px;background:#2563eb;color:#fff;display:flex;align-items:center;justify-content:center}
-.btn{display:inline-block;padding:10px 18px;border-radius:9px;font-weight:700;font-size:.9rem;text-align:center}
-.blue{background:#2563eb;color:#fff}.green{background:#10b981;color:#052e16}.white{background:#fff;border:1.5px solid #cbd5e1}
-.hero{background:linear-gradient(135deg,#eff6ff,#f8fafc);padding:44px 0;border-bottom:1px solid #e2e8f0}
-.g2{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center}
-.g4{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:16px}
-.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:20px}
-.pill{background:#f1f5f9;font-size:.78rem;font-weight:700;padding:4px 8px;border-radius:6px;display:inline-block;margin-bottom:8px}
-.sum{background:#f1f5f9;padding:12px;border-radius:9px;margin-top:10px;font-size:.9rem}
-.row{display:flex;justify-content:space-between;margin-bottom:5px}
-.tot{display:flex;justify-content:space-between;font-weight:800;border-top:1px solid #cbd5e1;padding-top:6px;color:#2563eb}
-footer{background:#0f172a;color:#cbd5e1;padding:30px 0;margin-top:36px;font-size:.88rem}
-@media(max-width:780px){.g2{grid-template-columns:1fr}}
+.badge{width:34px;height:34px;border-radius:9px;background:#0284c7;color:#fff;display:flex;align-items:center;justify-content:center}
+.btns{display:flex;gap:8px;align-items:center}
+.ibtn{background:#fff;border:1px solid #cbd5e1;padding:8px 12px;border-radius:9px;font-weight:600;font-size:.86rem;cursor:pointer}
+.mbtn{background:#0284c7;color:#fff;border:none;padding:9px 15px;border-radius:9px;font-weight:700;font-size:.86rem;cursor:pointer}
+.cats{background:#fff;border-bottom:1px solid #e2e8f0;padding:16px 0}
+.cgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;text-align:center}
+.citem{padding:8px 4px;border-radius:10px;cursor:pointer;border:1.5px solid transparent;font-size:.8rem;font-weight:600}
+.citem:hover,.citem.act{background:#f0f9ff;border-color:#0284c7;color:#0284c7}
+.citem span{display:block;font-size:1.5rem;margin-bottom:3px}
+.fbox{background:#0f172a;color:#fff;padding:22px 0}
+.frow{display:grid;grid-template-columns:1fr 1fr 1.2fr auto;gap:10px;align-items:end}
+.fg label{display:block;font-size:.76rem;color:#cbd5e1;margin-bottom:4px;font-weight:600}
+.fc{width:100%;padding:9px 11px;border-radius:8px;border:1px solid #cbd5e1;font-size:.9rem;background:#fff;color:#0f172a}
+.fbtn{background:#e11d48;color:#fff;border:none;padding:10px 20px;border-radius:8px;font-weight:700;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:18px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:18px;display:flex;flex-direction:column;justify-content:space-between}
+.pill{background:#f1f5f9;font-size:.75rem;font-weight:700;padding:3px 8px;border-radius:6px;display:inline-block;margin-bottom:8px}
+.dual{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:32px}
+.mbg{display:none;position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:99;align-items:center;justify-content:center;padding:14px}
+.mbg.open{display:flex}
+.mod{background:#fff;border-radius:13px;max-width:440px;width:100%;padding:20px}
+.mlog{background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px;padding:10px;height:160px;overflow-y:auto;margin-bottom:10px;font-size:.85rem}
+.bub{background:#e0f2fe;padding:7px 10px;border-radius:8px;margin-bottom:6px}
+footer{background:#0f172a;color:#cbd5e1;padding:24px 0;margin-top:36px;font-size:.85rem}
+@media(max-width:800px){.cgrid{grid-template-columns:repeat(3,1fr)}.frow,.dual{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div class="top"><b>FREE BETA</b> 0% Platform Fees — Connect directly with verified local shoppers worldwide!</div>
-<header><div class="nav"><a href="#" class="logo"><div class="badge">B</div>BuyMeSendMe</a><a href="#join" class="btn blue">+ Post Request</a></div></header>
-<section class="hero"><div class="wrap g2"><div><span class="pill" style="background:#dbeafe;color:#1e40af">🌍 Global P2P Shopping</span><h1 style="font-size:2.3rem;line-height:1.15;margin-bottom:12px">Buy Anything From Local Markets Anywhere in the World.</h1><p style="color:#475569;margin-bottom:18px">Want a handmade hat from Peru, snacks from Norway, or collectibles from Japan? Post your request and let local shoppers buy and ship it directly to you.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a href="#join" class="btn blue">Post Buying Request</a><a href="#market" class="btn white">Browse Requests</a></div></div><div class="card"><h3>Example Deal Breakdown</h3><div class="sum"><div class="row"><span>Local Market Item:</span><b>$60.00</b></div><div class="row"><span>Tracked Shipping:</span><b>$25.00</b></div><div class="row"><span>Shopper Reward:</span><b>$15.00</b></div><div class="row"><span>BuyMeSendMe Fee:</span><b style="color:#059669">$0.00 (FREE)</b></div><div class="tot"><span>Total Buyer Budget:</span><span>$100.00</span></div></div></div></div></section>
-<section class="wrap" id="market" style="padding-top:40px"><h2>Live Buyer Requests</h2><p style="color:#64748b">Live near these cities? Click Make an Offer to fulfill the order.</p><div class="g4">
-<div class="card"><span class="pill">📍 Cusco, Peru ➔ ✈️ USA</span><h3>Alpaca Chullo Hat</h3><p style="font-size:.88rem;color:#64748b;margin:8px 0 12px">100% baby alpaca winter hat from San Pedro market.</p><b>Budget: $85</b><br><br><a href="#join" class="btn blue" style="width:100%">Make an Offer</a></div>
-<div class="card"><span class="pill">📍 Oslo, Norway ➔ ✈️ Canada</span><h3>Norwegian Cheese &amp; Chocolate</h3><p style="font-size:.88rem;color:#64748b;margin:8px 0 12px">Gudbrandsdalsost G35 + Freia Melkesjokolade box.</p><b>Budget: $95</b><br><br><a href="#join" class="btn blue" style="width:100%">Make an Offer</a></div>
-<div class="card"><span class="pill">📍 Kyoto, Japan ➔ ✈️ UK</span><h3>Uji Matcha Tea Set</h3><p style="font-size:.88rem;color:#64748b;margin:8px 0 12px">Ceremonial matcha tin + bamboo whisk from Nishiki.</p><b>Budget: $120</b><br><br><a href="#join" class="btn blue" style="width:100%">Make an Offer</a></div>
-<div class="card"><span class="pill">📍 Isfahan, Iran ➔ ✈️ Germany</span><h3>Persian Turquoise Ring</h3><p style="font-size:.88rem;color:#64748b;margin:8px 0 12px">Natural Neyshabur turquoise in handmade 925 silver.</p><b>Budget: $140</b><br><br><a href="#join" class="btn blue" style="width:100%">Make an Offer</a></div>
-</div></section>
-<section class="wrap g2" id="join" style="padding-top:40px"><div class="card"><span class="pill" style="background:#dbeafe;color:#1e40af">FOR BUYERS</span><h2>Post a Buying Request</h2><p style="color:#64748b;font-size:.9rem;margin:8px 0 14px">Email us item name, source country/city, destination, and budget in USD.</p><a href="mailto:buymesendme@https://outlook.com" class="btn blue" style="width:100%">Submit Request via Email</a></div><div class="card"><span class="pill" style="background:#d1fae5;color:#065f46">FOR SHOPPERS</span><h2>Become a Local Shopper</h2><p style="color:#64748b;font-size:.9rem;margin:8px 0 14px">Send your name, city/country, specialty, and WhatsApp/Telegram.</p><a href="mailto:buymesendme@https://outlook.com" class="btn green" style="width:100%">Join as Shopper (Free)</a></div></section>
-<footer><div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px"><div><b style="color:#fff">BuyMeSendMe</b> — buymesendme@outlook.com</div><div>Instagram: @buymesendme | TikTok: @buymesendme.com | X: @BuyMeSendMe</div></div></footer>
+<div class="top"><b>FREE BETA</b> 0% Platform Fees — Connect directly with local shoppers worldwide</div>
+<header><div class="wrap nav"><a href="#" class="logo"><div class="badge">B</div>BuyMeSendMe</a><div class="btns"><button class="ibtn" onclick="om('mModal')">💬 Messages (<span id="mc">2</span>)</button><button class="ibtn" id="ubtn" onclick="om('lModal')">👤 Log in</button><a href="#post" class="mbtn">+ Post Request</a></div></div></header>
+<section class="cats"><div class="wrap cgrid"><div class="citem act" onclick="sc('All',this)"><span>🌐</span>All Items</div><div class="citem" onclick="sc('Clothing',this)"><span>🧥</span>Clothing &amp; Hats</div><div class="citem" onclick="sc('Home',this)"><span>🏺</span>Home &amp; Crafts</div><div class="citem" onclick="sc('Electronics',this)"><span>📱</span>Electronics</div><div class="citem" onclick="sc('Food',this)"><span>🍫</span>Food &amp; Snacks</div><div class="citem" onclick="sc('Art',this)"><span>🎨</span>Collectibles</div></div></section>
+<section class="fbox"><div class="wrap frow"><div class="fg"><label>Country</label><select id="cSel" class="fc" onchange="us()"><option value="All">All Countries</option></select></div><div class="fg"><label>State / Region / City</label><select id="sSel" class="fc"><option value="All">All States / Cities</option></select></div><div class="fg"><label>Search Local Market Item</label><input id="qTxt" class="fc" placeholder="e.g., Wool Hat, Cusco, Matcha..." /></div><button class="fbtn" onclick="af()">▼ Filter</button></div></section>
+<main class="wrap" style="padding-top:24px"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><h2>Live Local Market Requests</h2><span id="flbl" class="pill">Showing: All</span></div><div class="grid" id="igrid"></div>
+<section class="dual" id="post"><div class="card"><span class="pill" style="background:#e0f2fe;color:#0369a1">FOR BUYERS</span><h3>Post a Buying Request</h3><div class="fg" style="margin-top:8px"><label style="color:#0f172a">Item Name</label><input id="pt" class="fc" placeholder="Handmade Wool Hat" /></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"><div class="fg"><label style="color:#0f172a">Country</label><select id="pc" class="fc" onchange="ups()"></select></div><div class="fg"><label style="color:#0f172a">State / City</label><select id="ps" class="fc"></select></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"><div class="fg"><label style="color:#0f172a">Category</label><select id="pcat" class="fc"><option>Clothing</option><option>Home</option><option>Electronics</option><option>Food</option><option>Art</option></select></div><div class="fg"><label style="color:#0f172a">Budget (USD)</label><input id="pBudget" type="number" class="fc" placeholder="85" /></div></div><div class="fg" style="margin-top:8px"><label style="color:#0f172a">Local Market Details</label><input id="pd" class="fc" placeholder="San Pedro Market, Cusco..." /></div><button class="mbtn" style="width:100%;margin-top:12px" onclick="ap()">Publish Request Live</button></div>
+<div class="card"><span class="pill" style="background:#d1fae5;color:#065f46">FOR LOCAL SHOPPERS</span><h3>Become a Local Shopper</h3><div class="fg" style="margin-top:8px"><label style="color:#0f172a">Full Name</label><input id="sn" class="fc" placeholder="Carlos" /></div><div style="margin-top:8px"><label style="color:#0f172a">Country &amp; City</label><input id="sl" class="fc" placeholder="Cusco, Peru" /></div><div style="margin-top:8px"><label style="color:#0f172a">Email or WhatsApp</label><input id="scont" class="fc" placeholder="carlos@example.com" /></div><button class="mbtn" style="width:100%;margin-top:12px;background:#10b981;color:#052e16" onclick="rs()">Register as Shopper (Free)</button></div></section></main>
+<footer><div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px"><div><b style="color:#fff">BuyMeSendMe</b> — buymesendme@outlook.com</div><div>Instagram: @buymesendme | TikTok: @buymesendme.com | X: @BuyMeSendMe</div></div></footer>
+<div class="mbg" id="lModal"><div class="mod"><div style="display:flex;justify-content:space-between;margin-bottom:10px"><h3>Log in / Sign up</h3><button onclick="cm('lModal')" style="border:none;background:none;font-size:1.2rem;cursor:pointer">✕</button></div><div class="fg"><label style="color:#0f172a">Your Name</label><input id="un" class="fc" placeholder="Your name" /></div><div class="fg" style="margin-top:8px"><label style="color:#0f172a">Role</label><select id="ur" class="fc"><option>Buyer</option><option>Local Shopper</option></select></div><button class="mbtn" style="width:100%;margin-top:12px" onclick="dl()">Save &amp; Log in</button></div></div>
+<div class="mbg" id="mModal"><div class="mod"><div style="display:flex;justify-content:space-between;margin-bottom:10px"><h3 id="ctitle">Two-Way Message Log</h3><button onclick="cm('mModal')" style="border:none;background:none;font-size:1.2rem;cursor:pointer">✕</button></div><div class="mlog" id="mbox"></div><div style="display:flex;gap:8px"><input id="minp" class="fc" placeholder="Write message to log..." /><button class="mbtn" onclick="sm()">Send</button></div></div></div>
+<script>
+const geo={Peru:["Cusco","Lima","Arequipa"],Norway:["Oslo","Bergen","Trondheim"],"United States":["California","Texas","New York"],Japan:["Kyoto","Tokyo","Osaka"],Iran:["Isfahan","Tehran","Shiraz"],"United Kingdom":["London","Manchester"],Germany:["Berlin","Munich"],Turkey:["Istanbul","Izmir"]};
+let items=JSON.parse(localStorage.getItem("b3_i"))||[{t:"Handmade Alpaca Wool Hat",c:"Peru",s:"Cusco",cat:"Clothing",b:85,d:"San Pedro local market in Cusco."},{t:"Norwegian Brown Cheese & Freia Box",c:"Norway",s:"Oslo",cat:"Food",b:95,d:"Gudbrandsdalsost G35 + Freia chocolates."},{t:"Uji Matcha Tea Set",c:"Japan",s:"Kyoto",cat:"Home",b:120,d:"Ceremonial matcha + bamboo whisk."},{t:"Persian Turquoise Silver Ring",c:"Iran",s:"Isfahan",cat:"Art",b:140,d:"Natural Neyshabur turquoise 925 silver."}];
+let logs=JSON.parse(localStorage.getItem("b3_l"))||[{f:"Buyer (USA)",m:"Can you buy an alpaca hat from San Pedro market in Cusco?"},{f:"Shopper (Cusco, Peru)",m:"Yes! I am near the market today. Total with shipping is $85."}];
+let cat="All";const c1=document.getElementById("cSel"),c2=document.getElementById("pc");
+Object.keys(geo).forEach(k=>{c1.add(new Option(k,k));c2.add(new Option(k,k))});
+function us(){const s=document.getElementById("sSel");s.length=1;(geo[c1.value]||[]).forEach(x=>s.add(new Option(x,x)))}
+function ups(){const s=document.getElementById("ps");s.length=0;(geo[c2.value]||[]).forEach(x=>s.add(new Option(x,x)))}
+function sc(v,e){cat=v;document.querySelectorAll(".citem").forEach(x=>x.classList.remove("act"));e.classList.add("act");af()}
+function af(){const c=c1.value,s=document.getElementById("sSel").value,q=document.getElementById("qTxt").value.toLowerCase();document.getElementById("flbl").innerText="Showing: "+c+(s!=="All"?" -> "+s:"")+" ("+cat+")";const g=document.getElementById("igrid");g.innerHTML="";items.filter(i=>(cat==="All"||i.cat===cat)&&(c==="All"||i.c===c)&&(s==="All"||i.s===s)&&(i.t.toLowerCase().includes(q)||i.d.toLowerCase().includes(q)||i.s.toLowerCase().includes(q))).forEach(i=>{const d=document.createElement("div");d.className="card";d.innerHTML="<div><span class='pill'>📍 "+i.s+", "+i.c+" • "+i.cat+"</span><h3>"+i.t+"</h3><p style='font-size:.86rem;color:#64748b;margin:8px 0 12px'>"+i.d+"</p></div><div style='border-top:1px solid #e2e8f0;padding-top:10px;display:flex;justify-content:space-between;align-items:center'><b>$"+i.b+" USD</b><button class='mbtn'>💬 Chat &amp; Offer</button></div>";d.querySelector("button").onclick=()=>chat(i.t+" ("+i.s+")");g.appendChild(d)})}
+function ap(){const t=document.getElementById("pt").value,b=document.getElementById("pBudget").value;if(!t||!b)return alert("Enter item & budget");items.unshift({t,c:c2.value,s:document.getElementById("ps").value,cat:document.getElementById("pcat").value,b,d:document.getElementById("pd").value});localStorage.setItem("b3_i",JSON.stringify(items));af();alert("✅ Request published live!")}
+function rs(){if(document.getElementById("sn").value)alert("✅ Registered as Local Shopper!")}
+function om(id){document.getElementById(id).classList.add("open");if(id==="mModal")rl()}
+function cm(id){document.getElementById(id).classList.remove("open")}
+function dl(){const n=document.getElementById("un").value;if(!n)return;localStorage.setItem("b3_u",n+" ("+document.getElementById("ur").value+")");document.getElementById("ubtn").innerText="👤 "+n;cm("lModal")}
+function chat(t){document.getElementById("ctitle").innerText="Log: "+t;om("mModal")}
+function rl(){const b=document.getElementById("mbox");b.innerHTML="";logs.forEach(x=>{const p=document.createElement("div");p.className="bub";p.innerHTML="<b>"+x.f+":</b> "+x.m;b.appendChild(p)});document.getElementById("mc").innerText=logs.length}
+function sm(){const inp=document.getElementById("minp");if(!inp.value)return;logs.push({f:localStorage.getItem("b3_u")||"Guest",m:inp.value});localStorage.setItem("b3_l",JSON.stringify(logs));inp.value="";rl()}
+if(localStorage.getItem("b3_u"))document.getElementById("ubtn").innerText="👤 "+localStorage.getItem("b3_u").split(" ")[0];
+ups();af();rl();
+</script>
 </body>
 </html>
+
