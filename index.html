@@ -53,20 +53,81 @@ footer{background:#0f172a;color:#cbd5e1;padding:24px 0;margin-top:36px;font-size
 <div class="mbg" id="lModal"><div class="mod"><div style="display:flex;justify-content:space-between;margin-bottom:10px"><h3>Log in / Sign up</h3><button onclick="cm('lModal')" style="border:none;background:none;font-size:1.2rem;cursor:pointer">✕</button></div><div class="fg"><label style="color:#0f172a">Your Name</label><input id="un" class="fc" placeholder="Your name" /></div><div class="fg" style="margin-top:8px"><label style="color:#0f172a">Role</label><select id="ur" class="fc"><option>Buyer</option><option>Local Shopper</option></select></div><button class="mbtn" style="width:100%;margin-top:12px" onclick="dl()">Save &amp; Log in</button></div></div>
 <div class="mbg" id="mModal"><div class="mod"><div style="display:flex;justify-content:space-between;margin-bottom:10px"><h3 id="ctitle">Two-Way Message Log</h3><button onclick="cm('mModal')" style="border:none;background:none;font-size:1.2rem;cursor:pointer">✕</button></div><div class="mlog" id="mbox"></div><div style="display:flex;gap:8px"><input id="minp" class="fc" placeholder="Write message to log..." /><button class="mbtn" onclick="sm()">Send</button></div></div></div>
 <script>
-let geo={Peru:["Cusco","Lima","Arequipa"],Norway:["Oslo","Bergen","Trondheim"],"United States":["New York","Los Angeles","Houston","Chicago"],Japan:["Kyoto","Tokyo","Osaka"],Iran:["Isfahan","Tehran","Shiraz"]};
-fetch("https://"+"countriesnow.space/api/v0.1/countries").then(r=>r.json()).then(d=>{if(d&&d.data){d.data.forEach(x=>{if(x.cities&&x.cities.length)geo[x.country]=x.cities.sort()});c1.length=1;c2.length=0;Object.keys(geo).sort().forEach(k=>{c1.add(new Option(k,k));c2.add(new Option(k,k))});ups()}}).catch(()=>{});
+const fixCity={"Tiran":"Tehran","Esfahan":"Isfahan","Kuzko":"Cusco"};
+const topCities={
+  "Iran":["Tehran","Isfahan","Shiraz","Mashhad","Tabriz"],
+  "Peru":["Lima","Cusco","Arequipa","Trujillo"],
+  "Norway":["Oslo","Bergen","Trondheim","Stavanger"],
+  "United States":["New York","Los Angeles","Chicago","Houston","Miami"],
+  "Japan":["Tokyo","Kyoto","Osaka","Sapporo"],
+  "United Kingdom":["London","Manchester","Birmingham","Edinburgh"],
+  "Germany":["Berlin","Munich","Hamburg","Frankfurt"],
+  "Turkey":["Istanbul","Ankara","Izmir","Antalya"],
+  "France":["Paris","Lyon","Marseille","Nice"],
+  "Canada":["Toronto","Vancouver","Montreal","Ottawa"]
+};
+let geo={...topCities};
+let flags={"Iran":"🇮🇷","Peru":"🇵🇪","Norway":"🇳🇴","United States":"🇺🇸","Japan":"🇯🇵","United Kingdom":"🇬🇧","Germany":"🇩🇪","Turkey":"🇹🇷","France":"🇫🇷","Canada":"🇨🇦"};
 
+function toFlag(code){
+  if(!code||code.length!==2)return"🌍";
+  return String.fromCodePoint(...[...code.toUpperCase()].map(c=>127397+c.charCodeAt()));
+}
 
+fetch("https://"+"countriesnow.space/api/v0.1/countries")
+.then(r=>r.json()).then(d=>{
+  if(d&&d.data){
+    d.data.forEach(x=>{
+      if(x.iso2)flags[x.country]=toFlag(x.iso2);
+      if(x.cities&&x.cities.length){
+        let clean=x.cities.map(c=>fixCity[c]||c);
+        let priority=topCities[x.country]||[];
+        let rest=clean.filter(c=>!priority.includes(c)).sort();
+        geo[x.country]=[...new Set([...priority,...rest])];
+      }
+    });
+    fillCountries();
+  }
+}).catch(()=>{fillCountries()});
 
-let items=JSON.parse(localStorage.getItem("b3_i"))||[{t:"Handmade Alpaca Wool Hat",c:"Peru",s:"Cusco",cat:"Clothing",b:85,d:"San Pedro local market in Cusco."},{t:"Norwegian Brown Cheese & Freia Box",c:"Norway",s:"Oslo",cat:"Food",b:95,d:"Gudbrandsdalsost G35 + Freia chocolates."},{t:"Uji Matcha Tea Set",c:"Japan",s:"Kyoto",cat:"Home",b:120,d:"Ceremonial matcha + bamboo whisk."},{t:"Persian Turquoise Silver Ring",c:"Iran",s:"Isfahan",cat:"Art",b:140,d:"Natural Neyshabur turquoise 925 silver."}];
-let logs=JSON.parse(localStorage.getItem("b3_l"))||[{f:"Buyer (USA)",m:"Can you buy an alpaca hat from San Pedro market in Cusco?"},{f:"Shopper (Cusco, Peru)",m:"Yes! I am near the market today. Total with shipping is $85."}];
-let cat="All";const c1=document.getElementById("cSel"),c2=document.getElementById("pc");
-Object.keys(geo).forEach(k=>{c1.add(new Option(k,k));c2.add(new Option(k,k))});
+let items=JSON.parse(localStorage.getItem("b3_i"))||[
+  {t:"Handmade Alpaca Wool Hat",c:"Peru",s:"Cusco",cat:"Clothing",b:85,d:"San Pedro local market in Cusco."},
+  {t:"Norwegian Brown Cheese & Freia Box",c:"Norway",s:"Oslo",cat:"Food",b:95,d:"Gudbrandsdalsost G35 + Freia chocolates."},
+  {t:"Uji Matcha Tea Set",c:"Japan",s:"Kyoto",cat:"Home",b:120,d:"Ceremonial matcha + bamboo whisk."},
+  {t:"Persian Turquoise Silver Ring",c:"Iran",s:"Isfahan",cat:"Art",b:140,d:"Natural Neyshabur turquoise 925 silver."}
+];
+let logs=JSON.parse(localStorage.getItem("b3_l"))||[
+  {f:"Buyer (USA)",m:"Can you buy an alpaca hat from San Pedro market in Cusco?"},
+  {f:"Shopper (Cusco, Peru)",m:"Yes! I am near the market today. Total with shipping is $85."}
+];
+let cat="All";
+const c1=document.getElementById("cSel"),c2=document.getElementById("pc");
+
+function fillCountries(){
+  c1.length=1;c2.length=0;
+  Object.keys(geo).sort().forEach(k=>{
+    let lbl=(flags[k]||"🌍")+" "+k;
+    c1.add(new Option(lbl,k));
+    c2.add(new Option(lbl,k));
+  });
+  ups();
+}
 function us(){const s=document.getElementById("sSel");s.length=1;(geo[c1.value]||[]).forEach(x=>s.add(new Option(x,x)))}
 function ups(){const s=document.getElementById("ps");s.length=0;(geo[c2.value]||[]).forEach(x=>s.add(new Option(x,x)))}
 function sc(v,e){cat=v;document.querySelectorAll(".citem").forEach(x=>x.classList.remove("act"));e.classList.add("act");af()}
-function af(){const c=c1.value,s=document.getElementById("sSel").value,q=document.getElementById("qTxt").value.toLowerCase();document.getElementById("flbl").innerText="Showing: "+c+(s!=="All"?" -> "+s:"")+" ("+cat+")";const g=document.getElementById("igrid");g.innerHTML="";items.filter(i=>(cat==="All"||i.cat===cat)&&(c==="All"||i.c===c)&&(s==="All"||i.s===s)&&(i.t.toLowerCase().includes(q)||i.d.toLowerCase().includes(q)||i.s.toLowerCase().includes(q))).forEach(i=>{const d=document.createElement("div");d.className="card";d.innerHTML="<div><span class='pill'>📍 "+i.s+", "+i.c+" • "+i.cat+"</span><h3>"+i.t+"</h3><p style='font-size:.86rem;color:#64748b;margin:8px 0 12px'>"+i.d+"</p></div><div style='border-top:1px solid #e2e8f0;padding-top:10px;display:flex;justify-content:space-between;align-items:center'><b>$"+i.b+" USD</b><button class='mbtn'>💬 Chat &amp; Offer</button></div>";d.querySelector("button").onclick=()=>chat(i.t+" ("+i.s+")");g.appendChild(d)})}
-function ap(){const t=document.getElementById("pt").value,b=document.getElementById("pBudget").value;if(!t||!b)return alert("Enter item & budget");items.unshift({t,c:c2.value,s:document.getElementById("ps").value,cat:document.getElementById("pcat").value,b,d:document.getElementById("pd").value});localStorage.setItem("b3_i",JSON.stringify(items));af();alert("✅ Request published live!")}
+function af(){
+  const c=c1.value,s=document.getElementById("sSel").value,q=document.getElementById("qTxt").value.toLowerCase();
+  document.getElementById("flbl").innerText="Showing: "+(c==="All"?"All":(flags[c]||"")+" "+c)+(s!=="All"?" -> "+s:"")+" ("+cat+")";
+  const g=document.getElementById("igrid");g.innerHTML="";
+  items.filter(i=>(cat==="All"||i.cat===cat)&&(c==="All"||i.c===c)&&(s==="All"||i.s===s)&&(i.t.toLowerCase().includes(q)||i.d.toLowerCase().includes(q)||i.s.toLowerCase().includes(q)))
+  .forEach(i=>{
+    const d=document.createElement("div");d.className="card";
+    d.innerHTML="<div><span class='pill'>"+(flags[i.c]||"📍")+" "+i.s+", "+i.c+" • "+i.cat+"</span><h3>"+i.t+"</h3><p style='font-size:.86rem;color:#64748b;margin:8px 0 12px'>"+i.d+"</p></div><div style='border-top:1px solid #e2e8f0;padding-top:10px;display:flex;justify-content:space-between;align-items:center'><b>$"+i.b+" USD</b><button class='mbtn'>💬 Chat &amp; Offer</button></div>";
+    d.querySelector("button").onclick=()=>chat(i.t+" ("+i.s+")");
+    g.appendChild(d);
+  });
+}
+function ap(){const t=document.getElementById("pt").value,b=document.getElementById("pBudget").value;if(!t||!b)return alert("Enter item & budget");items.unshift({t:t,c:c2.value,s:document.getElementById("ps").value,cat:document.getElementById("pcat").value,b:b,d:document.getElementById("pd").value});localStorage.setItem("b3_i",JSON.stringify(items));af();alert("✅ Request published live!")}
 function rs(){if(document.getElementById("sn").value)alert("✅ Registered as Local Shopper!")}
 function om(id){document.getElementById(id).classList.add("open");if(id==="mModal")rl()}
 function cm(id){document.getElementById(id).classList.remove("open")}
@@ -75,7 +136,7 @@ function chat(t){document.getElementById("ctitle").innerText="Log: "+t;om("mModa
 function rl(){const b=document.getElementById("mbox");b.innerHTML="";logs.forEach(x=>{const p=document.createElement("div");p.className="bub";p.innerHTML="<b>"+x.f+":</b> "+x.m;b.appendChild(p)});document.getElementById("mc").innerText=logs.length}
 function sm(){const inp=document.getElementById("minp");if(!inp.value)return;logs.push({f:localStorage.getItem("b3_u")||"Guest",m:inp.value});localStorage.setItem("b3_l",JSON.stringify(logs));inp.value="";rl()}
 if(localStorage.getItem("b3_u"))document.getElementById("ubtn").innerText="👤 "+localStorage.getItem("b3_u").split(" ")[0];
-ups();af();rl();
+fillCountries();af();rl();
 </script>
 </body>
 </html>
